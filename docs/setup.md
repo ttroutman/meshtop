@@ -1,6 +1,19 @@
 # Set up MeshTop
 
-Run MeshTop on the station for access to local radio history, channel files and board metrics. If you run it on a laptop, host readings describe the laptop.
+MeshTop was developed on a [BQ Voyage Station G3](https://wiki.bqvoy.com/devkits/station-g3) with a [Radxa Cubie A7Z](https://docs.radxa.com/en/cubie/a7z) running Linux. On that board, [openHop Repeater](https://github.com/openhop-dev/openhop_repeater) handles the radio and forwards packets. MeshTop reads its telemetry and the board's Linux metrics.
+
+## Before you install
+
+For live monitoring, first get openHop running on the Linux station. MeshTop does not install openHop or flash radio firmware. Run MeshTop on the board and connect over SSH to see the board's temperature, CPU, memory and Wi-Fi. If you run it on a laptop, host readings describe the laptop.
+
+| What you want to see | What the station needs |
+| --- | --- |
+| Radio counters, forwarding rates and airtime | A readable openHop stats endpoint. Available counters vary by build. |
+| Packet history, repeaters and companions | Read access to the openHop SQLite database. The stats endpoint alone may supply a smaller sample. |
+| Channels, Senders and incoming paths on Reach | A compatible MeshCore GUI v1 archive and [explicitly selected channels](#add-channel-history). |
+| MQTT delivery and external station reach | A [public observer ID](#add-mqtt-delivery-and-station-reach) and access to the supported analyzers. |
+
+Use Python 3.11 or newer with SQLite and curses. To explore every view before setting up a station, run `meshtop --demo` on Linux or macOS. The demo needs no radio, openHop service or network connection.
 
 ## Choose a profile
 

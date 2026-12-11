@@ -3,11 +3,19 @@
 [![Tests](https://github.com/ttroutman/meshtop/actions/workflows/ci.yml/badge.svg)](https://github.com/ttroutman/meshtop/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-MeshTop is a read-only terminal dashboard for [MeshCore](https://github.com/meshcore-dev/MeshCore) repeater operators. Open it over SSH to see what the radio hears, check forwarding and airtime, and find out which channels and senders are active.
+MeshTop is a read-only terminal dashboard for [MeshCore](https://github.com/meshcore-dev/MeshCore) repeaters running [openHop Repeater](https://github.com/openhop-dev/openhop_repeater) on Linux. Open it over SSH to see what the radio hears, check forwarding and airtime, and find out which channels and senders are active.
+
+MeshTop was written and tested on the **[BQ Voyage Station G3](https://wiki.bqvoy.com/devkits/station-g3)** with a **[Radxa Cubie A7Z](https://docs.radxa.com/en/cubie/a7z)** single-board computer. Other Linux boards running openHop may work. Available sensors and service names vary by installation.
 
 ![MeshTop demo showing a station's CPU, temperature, Wi-Fi, analyzer updates, packet groups and traffic history](docs/top.svg)
 
-The preview uses simulated traffic. MeshTop runs on Linux and macOS with **Python 3.11 or newer**, curses and SQLite. It has no third-party runtime dependencies. Live radio monitoring targets [openHop Repeater](https://github.com/openhop-dev/openhop_repeater). Channel views use a compatible G3 [MeshCore GUI](https://github.com/pe1hvh/meshcore-gui) archive.
+## What you need
+
+- **Live repeater monitoring** requires a Linux station running openHop Repeater. Install MeshTop on that station with read access to the openHop stats API, SQLite database or both. MeshTop reads existing telemetry. It cannot connect directly to a standalone microcontroller repeater.
+- **Channel history, sender rankings and incoming hop counts** also need a compatible G3 [MeshCore GUI](https://github.com/pe1hvh/meshcore-gui) archive and an explicit [channel list](docs/setup.md#add-channel-history).
+- **The offline demo** shown above runs on Linux or macOS without openHop, radio hardware or a network connection.
+
+All modes use **Python 3.11 or newer** with SQLite support. The interactive dashboard also needs curses. There are no third-party Python runtime dependencies.
 
 ## Try it without a radio
 
@@ -38,7 +46,7 @@ meshtop
 You can also run `make bundle` from a checkout and copy `dist/meshtop.pyz` to the station as `~/.local/bin/meshtop`. Python is still required on the station. For a Python environment, run `python3 -m pip install .` inside an activated virtual environment. That installation includes the original `mesh-tui` command as an alias.
 
 ```sh
-ssh -t operator@station '~/.local/bin/meshtop --view senders'
+ssh -t operator@station '~/.local/bin/meshtop'
 ```
 
 Replace `operator@station` with your SSH login. Use the account that can read the intended sources. MeshTop never opens the serial port, transmits over the mesh or restarts services.

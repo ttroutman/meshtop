@@ -1,5 +1,10 @@
 # MeshTop operator guide
 
+MeshTop was written for the BQ Voyage Station G3 with a Radxa Cubie A7Z
+board. Live radio monitoring uses openHop Repeater running on Linux.
+MeshTop reads the station's existing telemetry. It cannot connect
+directly to a standalone microcontroller repeater.
+
 ## Try it offline
 
     meshtop --demo --view reach
@@ -7,14 +12,15 @@
 Look for DEMO at the top. Choose a channel and press Enter to see its
 senders. Press Enter on a name to see their saved posts, then again on a
 post to inspect the relay evidence. Esc retraces your steps. Press q to
-quit. The demo uses simulated traffic and needs no radio or network.
+quit. The demo runs on Linux or macOS without openHop, a radio or a
+network connection.
 
 ## Open a live station
 
-Run MeshTop on the computer that has access to the station data. From
-another computer, replace operator@station with your SSH login and host.
+Run MeshTop on the Linux station to see its board metrics. From another
+computer, replace operator@station with your SSH login and host.
 
-    ssh -t operator@station meshtop
+    ssh -t operator@station '~/.local/bin/meshtop'
 
 MeshTop reads ~/.config/meshtop/config.toml and falls back to the older
 ~/.config/mesh-tui/config.toml. Use --config to choose a different file.
