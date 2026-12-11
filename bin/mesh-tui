@@ -1,0 +1,3 @@
+#!/bin/sh
+# Compatibility command for the original checkout.
+exec "$(dirname "$0")/meshtop" "$@"

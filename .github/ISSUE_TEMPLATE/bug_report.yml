@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with a reading, view or command.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use [private reporting](https://github.com/ttroutman/meshtop/security/advisories/new) for security issues.
+        Leave out live logs, archives, configuration files, keys, tokens, names, IDs, locations and message text.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Which screen or command did you use? What did you expect to see, and what appeared instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Try the offline demo if possible. For a live-only issue, describe the data source in general terms.
+      placeholder: |
+        1. Run meshtop --demo --view reach
+        2. Select a channel and press Enter
+        3. Press Esc
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the MeshTop version or commit, Python version, OS and terminal size. Mention SSH or a specific board if relevant.
+      placeholder: |
+        MeshTop version or commit
+        Python version
+        OS and hardware
+        Terminal and dimensions

@@ -1,0 +1,23 @@
+# Pass with --config. Paths support ~ and are relative to this file.
+station = "My station"
+
+# Standard openHop /api/stats on 127.0.0.1. Use "off" to skip HTTP.
+# "pilot" selects /api/companion/pilot_stats on an existing compatible installation.
+stats = "standard"
+port = 8000
+# token_file = "~/.config/meshtop/openhop.token"  # token only, mode 0600
+
+# Use "" to turn off direct SQLite reads, e.g. with a loopback tunnel.
+archive = "/var/lib/openhop_repeater/repeater.db"
+
+# Opt in with exact channel names, e.g. channels = ["Public", "#local"].
+# This reader needs the MeshCore GUI v1 archive on G3. It excludes DMs.
+messages = "~/.meshcore-gui/archive/_run_g3-companion_serial_messages.json"
+channels = []
+
+# Set false if the viewer is running away from the monitored board.
+host = true
+
+# Optional MeshTexas and Comchan HTTPS checks for delivery (60s) and reach (600s).
+# Use only the station's public observer ID (64 hex digits). Empty disables.
+mqtt_observer_id = ""

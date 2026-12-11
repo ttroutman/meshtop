@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshtop"
+dynamic = ["version"]
+description = "Read-only MeshCore repeater and Linux board monitor for the terminal"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "ttroutman"}]
+dependencies = []
+keywords = ["meshcore", "openhop", "terminal", "repeater", "monitoring"]
+
+[project.urls]
+Repository = "https://github.com/ttroutman/meshtop"
+Issues = "https://github.com/ttroutman/meshtop/issues"
+Documentation = "https://github.com/ttroutman/meshtop/blob/main/src/meshtop/GUIDE.md"
+
+[project.scripts]
+meshtop = "meshtop.cli:entrypoint"
+mesh-tui = "meshtop.cli:entrypoint"
+
+[tool.setuptools.dynamic]
+version = {attr = "meshtop.__version__"}
+
+[tool.setuptools.package-data]
+meshtop = ["GUIDE.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["meshtop*"]

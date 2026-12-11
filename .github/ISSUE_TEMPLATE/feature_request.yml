@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a way to make an operator task easier.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request will be public. Use invented examples or screenshots from `meshtop --demo`.
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to decide?
+      description: Describe the situation, the view you use today and what makes the task difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would help?
+      description: Describe the reading, keyboard action or other change that would make the decision easier.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Data source or example
+      description: If relevant, explain where the information comes from and what should appear when it is unavailable.

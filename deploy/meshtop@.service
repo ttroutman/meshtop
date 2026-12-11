@@ -1,0 +1,28 @@
+[Unit]
+Description=Read-only MeshTop telemetry connection
+
+[Service]
+User=g3radio
+Group=g3radio
+LoadCredential=stats-token:/etc/mesh-edge/openhop-token
+ExecStart=/usr/bin/python3 -I -S -B /opt/meshtop/reader.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+UMask=0077
+Nice=10
+MemoryMax=80M
+TasksMax=4
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+CapabilityBoundingSet=
+InaccessiblePaths=-/etc/openhop_repeater

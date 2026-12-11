@@ -1,0 +1,3 @@
+#!/bin/sh
+# Optional system-wide launcher for a root-owned zipapp.
+exec /usr/bin/python3 -I /opt/meshtop/meshtop.pyz "$@"

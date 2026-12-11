@@ -1,0 +1,13 @@
+[Unit]
+Description=MeshTop local telemetry socket
+
+[Socket]
+ListenStream=/run/meshtop.sock
+SocketUser=radxa
+SocketMode=0600
+Accept=yes
+MaxConnections=12
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

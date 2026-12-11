@@ -1,0 +1,26 @@
+# Local station data and credentials
+config.toml
+station.toml
+.env
+.env.*
+*.token
+*.key
+*.pem
+*_messages.json
+*_rxlog.json*
+*.sqlite*
+*.db*
+*.log
+
+# Python, editor and build output
+.venv/
+venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.coverage*
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
