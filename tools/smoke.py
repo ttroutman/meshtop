@@ -4,8 +4,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 bundle = Path(__file__).resolve().parents[1] / "dist/meshtop.pyz"
+with ZipFile(bundle) as archive:
+    if archive.read("LICENSE") != (bundle.parents[1] / "LICENSE").read_bytes():
+        raise SystemExit("Bundle license differs from the project license")
 with tempfile.TemporaryDirectory() as temp:
     target = shutil.copy(bundle, temp)
     for index, view in enumerate(("top", "packets", "neighbors", "channels", "contacts", "g3",

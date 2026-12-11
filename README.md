@@ -23,18 +23,19 @@ The demo ignores station profiles and makes no network requests. Use an 80×24 t
 
 ## Install on a station
 
-From the checkout on the station, build one executable and put it on your path.
+Download [meshtop.pyz](https://github.com/ttroutman/meshtop/releases/latest/download/meshtop.pyz) and [SHA256SUMS](https://github.com/ttroutman/meshtop/releases/latest/download/SHA256SUMS) from the [latest release](https://github.com/ttroutman/meshtop/releases/latest). In the download directory on Linux, run `sha256sum -c SHA256SUMS`. On macOS, use `shasum -a 256 -c SHA256SUMS`.
+
+Run `python3 meshtop.pyz --demo` to try the download. To install the command, run the following in the same directory.
 
 ```sh
-make bundle
 mkdir -p "$HOME/.local/bin"
-install -m 755 dist/meshtop.pyz "$HOME/.local/bin/meshtop"
+install -m 755 meshtop.pyz "$HOME/.local/bin/meshtop"
 export PATH="$HOME/.local/bin:$PATH"
 meshtop --check
 meshtop
 ```
 
-You can also build on a laptop and copy just `dist/meshtop.pyz` to the station as `~/.local/bin/meshtop`. Python is still required on the station. For a Python environment, run `python3 -m pip install .` inside an activated virtual environment. That installation includes the original `mesh-tui` command as an alias.
+You can also run `make bundle` from a checkout and copy `dist/meshtop.pyz` to the station as `~/.local/bin/meshtop`. Python is still required on the station. For a Python environment, run `python3 -m pip install .` inside an activated virtual environment. That installation includes the original `mesh-tui` command as an alias.
 
 ```sh
 ssh -t operator@station '~/.local/bin/meshtop --view senders'
